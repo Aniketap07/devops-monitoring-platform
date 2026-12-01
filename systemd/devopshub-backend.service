@@ -1,0 +1,23 @@
+[Unit]
+Description=DevOpsHub FastAPI Backend & Monitoring Engine
+After=network.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/devopshub/backend
+Environment="PATH=/opt/devopshub/backend/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin"
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/opt/devopshub/backend/venv/bin/python -m uvicorn app.main:app --app-dir /opt/devopshub/backend --host 0.0.0.0 --port 8000 --workers 2
+
+Restart=always
+RestartSec=5s
+KillMode=process
+
+# Resource limits & security
+LimitNOFILE=65536
+TimeoutStopSec=15s
+
+[Install]
+WantedBy=multi-user.target

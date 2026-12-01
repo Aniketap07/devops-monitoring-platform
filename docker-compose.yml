@@ -1,0 +1,42 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: devopshub-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PROJECT_NAME=DevOpsHub
+      - DATABASE_URL=sqlite:////app/data/devopshub.db
+      - ENCRYPTION_KEY=${ENCRYPTION_KEY:-}
+      - DEMO_MODE=${DEMO_MODE:-true}
+      - SSH_DEFAULT_TIMEOUT=5
+      - DOCKER_DEFAULT_TIMEOUT=5
+    volumes:
+      - devopshub-data:/app/data
+      # Optional Docker socket read-only mount for container management
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8000/api/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: devopshub-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  devopshub-data:
+    driver: local

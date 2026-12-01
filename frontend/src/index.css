@@ -1,0 +1,723 @@
+@import "tailwindcss";
+
+@theme {
+  /* 1. Core Background & Surfaces */
+  --color-main: #080C14;
+  --color-sidebar: #0B1120;
+  --color-card: #111827;
+  --color-elevated: #172033;
+  --color-hover: #1E293B;
+  --color-input: #0F172A;
+  --color-border: #263449;
+
+  /* 2. Brand & Interactive Colours */
+  --color-primary: #3B82F6;
+  --color-primary-hover: #2563EB;
+  --color-secondary: #6366F1;
+  --color-focus: #60A5FA;
+  --color-link: #60A5FA;
+
+  /* 3. Monitoring & Telemetry Colours */
+  --color-telemetry-cpu: #38BDF8;
+  --color-telemetry-ram: #A78BFA;
+  --color-telemetry-disk: #22D3EE;
+  --color-telemetry-network: #F472B6;
+  --color-telemetry-database: #34D399;
+
+  /* 4. System Status Colours */
+  --color-status-healthy: #10B981;
+  --color-status-warning: #F59E0B;
+  --color-status-critical: #F43F5E;
+  --color-status-info: #60A5FA;
+  --color-status-unknown: #64748B;
+
+  /* 5. Typography Colours */
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #94A3B8;
+  --color-text-muted: #64748B;
+  --color-text-disabled: #475569;
+  --color-text-inverse: #080C14;
+
+  /* 6. Chart & Graph Colours */
+  --color-chart-grid: #263449;
+  --color-chart-tooltip: #172033;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Centralized CSS Variables */
+  --bg-main: #080C14;
+  --bg-sidebar: #0B1120;
+  --bg-card: #111827;
+  --bg-elevated: #172033;
+  --bg-hover: #1E293B;
+  --bg-input: #0F172A;
+  --border-color: #263449;
+
+  --color-primary: #3B82F6;
+  --color-primary-hover: #2563EB;
+  --color-secondary: #6366F1;
+  --color-focus: #60A5FA;
+  --color-link: #60A5FA;
+
+  --telemetry-cpu: #38BDF8;
+  --telemetry-ram: #A78BFA;
+  --telemetry-disk: #22D3EE;
+  --telemetry-network: #F472B6;
+  --telemetry-database: #34D399;
+
+  --status-healthy: #10B981;
+  --status-warning: #F59E0B;
+  --status-critical: #F43F5E;
+  --status-info: #60A5FA;
+  --status-unknown: #64748B;
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --text-disabled: #475569;
+  --text-inverse: #080C14;
+
+  --chart-cpu: #38BDF8;
+  --chart-ram: #A78BFA;
+  --chart-disk: #22D3EE;
+  --chart-network: #F472B6;
+  --chart-grid: #263449;
+  --chart-tooltip: #172033;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #080C14;
+  color: #F8FAFC;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #080C14;
+}
+::-webkit-scrollbar-thumb {
+  background: #263449;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1E293B;
+}
+
+/* Global Dark Theme Component Overrides */
+html:not(.light) {
+  background-color: #080C14;
+  color: #F8FAFC;
+}
+
+/* 1. Main Background */
+html:not(.light) .bg-\[\#0a0f18\],
+html:not(.light) .bg-\[\#0b0f17\],
+html:not(.light) .bg-\[\#070b12\],
+html:not(.light) .bg-\[\#070b14\],
+html:not(.light) .bg-\[\#080c14\],
+html:not(.light) .bg-\[\#080C14\] {
+  background-color: #080C14 !important;
+}
+
+/* 2. Sidebar Background */
+html:not(.light) aside,
+html:not(.light) .bg-sidebar,
+html:not(.light) .bg-\[\#0b1120\],
+html:not(.light) .bg-\[\#0B1120\],
+html:not(.light) .bg-\[\#080d15\] {
+  background-color: #0B1120 !important;
+}
+
+/* 3. Card Background */
+html:not(.light) .bg-card,
+html:not(.light) .bg-slate-900,
+html:not(.light) .bg-slate-900\/90,
+html:not(.light) .bg-slate-900\/80,
+html:not(.light) .bg-slate-900\/60,
+html:not(.light) .bg-slate-900\/50,
+html:not(.light) .bg-slate-900\/40,
+html:not(.light) .bg-\[\#0f172a\]\/90,
+html:not(.light) .bg-\[\#0F172A\]\/90,
+html:not(.light) .bg-\[\#111827\] {
+  background-color: #111827 !important;
+}
+
+/* 4. Elevated Card Background & Modals / Tooltips */
+html:not(.light) .bg-elevated,
+html:not(.light) .bg-\[\#172033\],
+html:not(.light) .modal-content,
+html:not(.light) [role="dialog"] > div {
+  background-color: #172033 !important;
+}
+
+/* 5. Hover Background */
+html:not(.light) .hover\:bg-slate-800:hover,
+html:not(.light) .hover\:bg-slate-800\/80:hover,
+html:not(.light) .hover\:bg-slate-800\/60:hover,
+html:not(.light) .hover\:bg-slate-800\/50:hover,
+html:not(.light) .hover\:bg-hover:hover,
+html:not(.light) .hover\:bg-\[\#1e293b\]:hover,
+html:not(.light) .hover\:bg-\[\#1E293B\]:hover {
+  background-color: #1E293B !important;
+}
+
+/* 6. Input Background */
+html:not(.light) .bg-input,
+html:not(.light) .bg-slate-950,
+html:not(.light) .bg-slate-950\/60,
+html:not(.light) .bg-slate-950\/70,
+html:not(.light) .bg-slate-950\/80,
+html:not(.light) .bg-slate-950\/90,
+html:not(.light) .bg-\[\#0f172a\],
+html:not(.light) .bg-\[\#0F172A\] {
+  background-color: #0F172A !important;
+}
+
+html:not(.light) input:not([type="checkbox"]):not([type="radio"]),
+html:not(.light) select,
+html:not(.light) textarea {
+  background-color: #0F172A !important;
+  border-color: #263449 !important;
+  color: #F8FAFC !important;
+}
+
+html:not(.light) input::placeholder,
+html:not(.light) textarea::placeholder {
+  color: #64748B !important;
+}
+
+/* 7. Borders */
+html:not(.light) .border-border,
+html:not(.light) .border-slate-800,
+html:not(.light) .border-slate-800\/80,
+html:not(.light) .border-slate-800\/60,
+html:not(.light) .border-slate-800\/40,
+html:not(.light) .border-slate-700,
+html:not(.light) .border-slate-700\/90,
+html:not(.light) .border-slate-700\/80,
+html:not(.light) .border-slate-700\/60,
+html:not(.light) .border-\[\#263449\] {
+  border-color: #263449 !important;
+}
+
+/* Brand & Interactive Colors */
+html:not(.light) .bg-blue-600 {
+  background-color: #3B82F6 !important;
+}
+html:not(.light) .hover\:bg-blue-500:hover,
+html:not(.light) .hover\:bg-blue-600:hover,
+html:not(.light) .hover\:bg-blue-700:hover {
+  background-color: #2563EB !important;
+}
+a, .text-link {
+  color: #60A5FA;
+}
+:focus-visible,
+input:focus,
+select:focus,
+textarea:focus {
+  outline-color: #60A5FA !important;
+}
+
+/* Typography contrast */
+html:not(.light) .text-white,
+html:not(.light) .text-\[\#F8FAFC\],
+html:not(.light) .text-\[\#f8fafc\] {
+  color: #F8FAFC !important;
+}
+html:not(.light) .text-slate-100,
+html:not(.light) .text-slate-200 {
+  color: #F8FAFC !important;
+}
+html:not(.light) .text-slate-300,
+html:not(.light) .text-slate-400,
+html:not(.light) .text-\[\#94A3B8\],
+html:not(.light) .text-\[\#94a3b8\] {
+  color: #94A3B8 !important;
+}
+html:not(.light) .text-slate-500,
+html:not(.light) .text-\[\#64748B\],
+html:not(.light) .text-\[\#64748b\] {
+  color: #64748B !important;
+}
+
+/* ==========================================================================
+   Light / Day Mode Global Theme Overrides
+   High contrast, crisp corporate slate & indigo palette
+   ========================================================================== */
+html.light {
+  color-scheme: light;
+}
+
+/* 1. Canvas & App Background */
+html.light,
+html.light body,
+html.light #root,
+html.light #root > div,
+html.light .app-canvas,
+html.light .bg-\[\#0a0f18\],
+html.light .bg-\[\#0b0f17\],
+html.light .bg-\[\#070b12\],
+html.light .bg-\[\#070b14\],
+html.light .bg-\[\#080c14\],
+html.light .bg-\[\#080C14\],
+html.light .bg-\[\#090d16\] {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+}
+
+/* 2. Sidebar Navigation */
+html.light aside,
+html.light .bg-sidebar {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  box-shadow: 1px 0 3px 0 rgba(0, 0, 0, 0.03) !important;
+}
+
+html.light aside > div:first-child {
+  border-color: #E2E8F0 !important;
+}
+
+html.light aside h1 {
+  color: #0F172A !important;
+}
+
+html.light aside p {
+  color: #64748B !important;
+}
+
+/* Sidebar Active Nav Tab */
+html.light aside button[class*="bg-[#1E293B]"],
+html.light aside button.active {
+  background-color: #EFF6FF !important;
+  color: #1D4ED8 !important;
+  border-color: #BFDBFE !important;
+  box-shadow: 0 1px 2px 0 rgba(37, 99, 235, 0.08) !important;
+}
+
+html.light aside button[class*="bg-[#1E293B]"] svg,
+html.light aside button.active svg {
+  color: #2563EB !important;
+}
+
+/* Sidebar Inactive Nav Tabs */
+html.light aside button:not([class*="bg-[#1E293B]"]) {
+  color: #475569 !important;
+  border-color: transparent !important;
+}
+
+html.light aside button:not([class*="bg-[#1E293B]"]) svg {
+  color: #64748B !important;
+}
+
+html.light aside button:not([class*="bg-[#1E293B]"]):hover {
+  background-color: #F1F5F9 !important;
+  color: #0F172A !important;
+}
+
+html.light aside button:not([class*="bg-[#1E293B]"]):hover svg {
+  color: #0F172A !important;
+}
+
+/* Sidebar Bottom Containers */
+html.light aside > div:last-child,
+html.light aside > div:nth-last-child(2),
+html.light aside .bg-\[\#0B1120\],
+html.light aside .bg-\[\#0b1120\] {
+  background-color: #F8FAFC !important;
+  border-color: #E2E8F0 !important;
+}
+
+/* 3. Header & Header Controls */
+html.light header,
+html.light .bg-\[\#0b1120\]\/90,
+html.light .bg-\[\#0B1120\]\/90 {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  border-color: #E2E8F0 !important;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03) !important;
+}
+
+html.light header h2 {
+  color: #0F172A !important;
+}
+
+html.light header p {
+  color: #64748B !important;
+}
+
+/* Header Action Capsules */
+html.light header .bg-\[\#0F172A\],
+html.light header .bg-\[\#0f172a\] {
+  background-color: #F1F5F9 !important;
+  border-color: #E2E8F0 !important;
+  color: #334155 !important;
+}
+
+html.light header .bg-\[\#0F172A\]:hover,
+html.light header .bg-\[\#0f172a\]:hover {
+  background-color: #E2E8F0 !important;
+  color: #0F172A !important;
+}
+
+html.light header button {
+  color: #334155 !important;
+}
+
+html.light header button svg {
+  color: #64748B !important;
+}
+
+html.light header button:hover svg {
+  color: #0F172A !important;
+}
+
+html.light header kbd {
+  background-color: #FFFFFF !important;
+  border-color: #CBD5E1 !important;
+  color: #475569 !important;
+}
+
+/* 4. Cards & Main Containers */
+html.light .bg-card,
+html.light .bg-\[\#111827\],
+html.light .bg-\[\#0b1320\],
+html.light .bg-\[\#0d1829\],
+html.light .bg-\[\#0e1526\],
+html.light .bg-slate-900,
+html.light .bg-slate-900\/95,
+html.light .bg-slate-900\/90,
+html.light .bg-slate-900\/80,
+html.light .bg-slate-900\/70,
+html.light .bg-slate-900\/60,
+html.light .bg-slate-900\/50,
+html.light .bg-slate-900\/40,
+html.light .bg-slate-900\/30,
+html.light .bg-slate-900\/20 {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* 5. Elevated Surfaces & Sub-Cards */
+html.light .bg-elevated,
+html.light .bg-\[\#172033\],
+html.light .bg-\[\#0f172a\],
+html.light .bg-\[\#0F172A\],
+html.light .bg-slate-950,
+html.light .bg-slate-950\/90,
+html.light .bg-slate-950\/80,
+html.light .bg-slate-950\/70,
+html.light .bg-slate-950\/60,
+html.light .bg-slate-950\/50,
+html.light .bg-slate-950\/40,
+html.light .bg-slate-950\/30,
+html.light .bg-slate-950\/20,
+html.light .bg-slate-800,
+html.light .bg-slate-800\/80,
+html.light .bg-slate-800\/60,
+html.light .bg-slate-800\/50,
+html.light .bg-slate-800\/40 {
+  background-color: #F8FAFC !important;
+  border-color: #E2E8F0 !important;
+}
+
+/* 6. Modals, Popovers, Dialogs & Dropdowns */
+html.light [role="dialog"] > div,
+html.light .modal-content,
+html.light div.absolute.bg-\[\#172033\],
+html.light div.absolute.bg-\[\#0F172A\],
+html.light div.absolute.bg-\[\#111827\],
+html.light .shadow-2xl.bg-\[\#172033\],
+html.light .shadow-xl.bg-\[\#172033\] {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+  color: #0F172A !important;
+}
+
+html.light [role="dialog"] header,
+html.light .modal-header {
+  background-color: #F8FAFC !important;
+  border-color: #E2E8F0 !important;
+}
+
+/* Modal Backdrops */
+html.light .bg-black\/50,
+html.light .bg-black\/60,
+html.light .bg-black\/70,
+html.light .bg-black\/75,
+html.light .bg-black\/80,
+html.light .bg-black\/85,
+html.light .bg-black\/90 {
+  background-color: rgba(15, 23, 42, 0.45) !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+/* 7. Borders */
+html.light .border-border,
+html.light .border-\[\#263449\],
+html.light .border-slate-800,
+html.light .border-slate-800\/80,
+html.light .border-slate-800\/70,
+html.light .border-slate-800\/60,
+html.light .border-slate-800\/40,
+html.light .border-slate-800\/20,
+html.light .border-slate-900 {
+  border-color: #E2E8F0 !important;
+}
+
+html.light .border-slate-700,
+html.light .border-slate-700\/90,
+html.light .border-slate-700\/80,
+html.light .border-slate-700\/60 {
+  border-color: #CBD5E1 !important;
+}
+
+/* 8. Typography & Contrast */
+html.light h1,
+html.light h2,
+html.light h3,
+html.light h4,
+html.light h5,
+html.light h6 {
+  color: #0F172A !important;
+}
+
+html.light .text-\[\#F8FAFC\],
+html.light .text-\[\#f8fafc\],
+html.light .text-slate-100,
+html.light .text-slate-200 {
+  color: #0F172A !important;
+}
+
+html.light .text-\[\#94A3B8\],
+html.light .text-\[\#94a3b8\],
+html.light .text-slate-300,
+html.light .text-slate-400 {
+  color: #475569 !important;
+}
+
+html.light .text-\[\#64748B\],
+html.light .text-\[\#64748b\],
+html.light .text-slate-500 {
+  color: #64748B !important;
+}
+
+html.light .text-\[\#263449\] {
+  color: #CBD5E1 !important;
+}
+
+/* Turn text-white into dark ONLY when not on colored buttons/badges */
+html.light .text-white:not(button):not(a):not([class*="bg-blue"]):not([class*="bg-indigo"]):not([class*="bg-emerald"]):not([class*="bg-rose"]):not([class*="bg-red"]):not([class*="bg-[#3B82F6]"]):not([class*="bg-[#10B981]"]):not([class*="bg-[#F43F5E]"]):not([class*="from-"]):not([class*="badge"]) {
+  color: #0F172A !important;
+}
+
+/* Explicitly preserve crisp white text on colored buttons and badges */
+html.light button.bg-blue-600,
+html.light button.bg-\[\#3B82F6\],
+html.light button.bg-\[\#2563EB\],
+html.light button.bg-rose-600,
+html.light button.bg-red-600,
+html.light button.bg-emerald-600,
+html.light button[class*="bg-blue"],
+html.light [class*="bg-\[\#3B82F6\]"],
+html.light [class*="bg-\[\#F43F5E\]"],
+html.light [class*="bg-\[\#10B981\]"] span,
+html.light [class*="from-blue-600"],
+html.light [class*="from-cyan-500"] svg,
+html.light .badge-count {
+  color: #FFFFFF !important;
+}
+
+html.light button.bg-\[\#3B82F6\] *,
+html.light button.bg-blue-600 * {
+  color: #FFFFFF !important;
+}
+
+/* 9. Interactive Buttons & Hover States */
+html.light .hover\:bg-slate-800:hover,
+html.light .hover\:bg-slate-800\/80:hover,
+html.light .hover\:bg-slate-800\/60:hover,
+html.light .hover\:bg-slate-800\/50:hover,
+html.light .hover\:bg-slate-800\/40:hover,
+html.light .hover\:bg-\[\#1e293b\]:hover,
+html.light .hover\:bg-\[\#1E293B\]:hover {
+  background-color: #F1F5F9 !important;
+  color: #0F172A !important;
+}
+
+html.light .hover\:bg-slate-700:hover {
+  background-color: #E2E8F0 !important;
+  color: #0F172A !important;
+}
+
+/* 10. Form Controls (Input, Select, Textarea) */
+html.light input:not([type="checkbox"]):not([type="radio"]),
+html.light select,
+html.light textarea {
+  color: #0F172A !important;
+  background-color: #FFFFFF !important;
+  border-color: #CBD5E1 !important;
+}
+
+html.light select option {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #94A3B8 !important;
+}
+
+html.light input:focus,
+html.light select:focus,
+html.light textarea:focus {
+  border-color: #3B82F6 !important;
+  outline-color: #3B82F6 !important;
+}
+
+/* 11. Tables */
+html.light table thead {
+  background-color: #F8FAFC !important;
+  border-color: #E2E8F0 !important;
+}
+
+html.light table th {
+  color: #475569 !important;
+  background-color: #F8FAFC !important;
+  border-color: #E2E8F0 !important;
+  font-weight: 600 !important;
+}
+
+html.light table td {
+  border-color: #F1F5F9 !important;
+  color: #1E293B !important;
+}
+
+html.light table tbody tr:hover {
+  background-color: #F8FAFC !important;
+}
+
+/* 12. SVG Charts & Telemetry */
+html.light svg line[stroke="#263449"] {
+  stroke: #E2E8F0 !important;
+}
+
+html.light svg text[fill="#64748B"] {
+  fill: #64748B !important;
+}
+
+html.light div.absolute.bg-\[\#0F172A\][class*="pointer-events-none"] {
+  background-color: #0F172A !important;
+  color: #F8FAFC !important;
+  border-color: #334155 !important;
+}
+
+/* 13. Metric & Status Icon Capsules */
+html.light .bg-\[\#38BDF8\]\/10 {
+  background-color: #E0F2FE !important;
+  color: #0284C7 !important;
+  border-color: #BAE6FD !important;
+}
+
+html.light .bg-\[\#A78BFA\]\/10 {
+  background-color: #F3E8FF !important;
+  color: #7C3AED !important;
+  border-color: #DDD6FE !important;
+}
+
+html.light .bg-\[\#22D3EE\]\/10 {
+  background-color: #CFFAFE !important;
+  color: #0891B2 !important;
+  border-color: #A5F3FC !important;
+}
+
+html.light .bg-emerald-600\/20,
+html.light .bg-\[\#10B981\]\/15 {
+  background-color: #ECFDF5 !important;
+  color: #059669 !important;
+  border-color: #A7F3D0 !important;
+}
+
+html.light .bg-rose-600\/20,
+html.light .bg-\[\#F43F5E\]\/10 {
+  background-color: #FFF1F2 !important;
+  color: #E11D48 !important;
+  border-color: #FECDD3 !important;
+}
+
+html.light .bg-blue-600\/20,
+html.light .bg-\[\#3B82F6\]\/10 {
+  background-color: #EFF6FF !important;
+  color: #2563EB !important;
+  border-color: #BFDBFE !important;
+}
+
+html.light .bg-amber-500\/10,
+html.light .bg-\[\#F59E0B\]\/15 {
+  background-color: #FFFBEB !important;
+  color: #D97706 !important;
+  border-color: #FDE68A !important;
+}
+
+/* Status Text Colors */
+html.light .text-emerald-400 {
+  color: #059669 !important;
+}
+
+html.light .text-rose-400 {
+  color: #E11D48 !important;
+}
+
+html.light .text-amber-400 {
+  color: #D97706 !important;
+}
+
+html.light .text-\[\#38BDF8\] {
+  color: #0284C7 !important;
+}
+
+html.light .text-\[\#A78BFA\] {
+  color: #7C3AED !important;
+}
+
+html.light .text-\[\#22D3EE\] {
+  color: #0891B2 !important;
+}
+
+html.light .text-\[\#10B981\] {
+  color: #059669 !important;
+}
+
+html.light .text-\[\#F43F5E\] {
+  color: #E11D48 !important;
+}
+
+html.light .text-\[\#F59E0B\] {
+  color: #D97706 !important;
+}
+
+/* 14. Scrollbars */
+html.light ::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 3px;
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
